@@ -1,6 +1,6 @@
 {
   "name": "cloudtak-plugin-sidebar-configurator",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "type": "module",
   "description": "CloudTAK plugin \u2014 admin default sidebar layouts (Off / New Users Only / Forced) for standard users and admins",
   "license": "AGPL-3.0-or-later",
@@ -13,6 +13,7 @@
   },
   "main": "index.js",
   "scripts": {
+    "test": "node --test tests/*.test.mjs",
     "verify": "bash verify-cloudtak.sh . sidebar-configurator",
     "build:bundle": "vite build --config vite.bundle.config.ts",
     "bundle": "npm run build:bundle && node scripts/bundle.mjs"

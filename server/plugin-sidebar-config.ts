@@ -6,7 +6,7 @@ import { Type } from '@sinclair/typebox';
 import { sql } from 'drizzle-orm';
 import Schema from '@openaddresses/batch-schema';
 import Err from '@openaddresses/batch-error';
-import Auth, { AuthUserAccess } from '../../common/auth.js';
+import Auth from '../../common/auth.js';
 import type ConfigStateless from '../config.js';
 
 const VisibilitySchema = Type.Union([
@@ -311,14 +311,15 @@ export default async function router(schema: Schema, config: ConfigStateless) {
     group: 'SidebarConfigurator',
     description: 'Server-wide default sidebar layouts and apply mode',
     res: ConfigSchema,
+    security: Auth.security({}),
   }, async (req, res) => {
     try {
       const user = await Auth.as_user(config, req);
       const stored = await readConfig(config);
       res.json({
         ...stored,
-        writable: user.access === AuthUserAccess.ADMIN,
-        isSystemAdmin: user.access === AuthUserAccess.ADMIN,
+        writable: user.is_admin(),
+        isSystemAdmin: user.is_admin(),
       });
     } catch (err) {
       Err.respond(err, res);
